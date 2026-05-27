@@ -14,7 +14,7 @@ public class Principal {
     //Menu principal do sistema.
     public static int menuPrincipal() {
         int opcao = Integer.parseInt(JOptionPane.showInputDialog(
-                "XYZ COMERCIO DE PRODUTOS LTDA.\n"
+                "VAULTSTOCK COMERCIO DE PRODUTOS DE PAPELARIA LTDA.\n"
                 + "SISTEMA DE CONTROLE DE ESTOQUE\n\n"
                 + "MENU PRINCIPAL\n\n"
                 + "1 - CADASTRO DE PRODUTOS\n"

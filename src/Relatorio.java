@@ -6,9 +6,9 @@ public class Relatorio {
     public static void menuRelatorio() {
         int opcao = -1;
         do {
-            opcao = Integer.parseInt(JOptionPane.showInputDialog("XYZ COMERCIO DE PRODUTOS LTDA. \n" + "SISTEMA DE CONTROLE DE ESTOQUE\n\n"
+            opcao = Integer.parseInt(JOptionPane.showInputDialog("VAULTSTOCK COMERCIO DE PRODUTOS LTDA. \n" + "SISTEMA DE CONTROLE DE ESTOQUE\n\n"
                     + "RELATORIOS\n\n"
-                    + "1 - LISTA DE PREÇO\n"
+                    + "1 - LISTA DE PRECOS\n"
                     + "2 - BALANÇO FÍSICO-FINANCEIRO\n"
                     + "0 - RETORNAR\n\n"
                     + "OPÇÃO :"
@@ -59,42 +59,50 @@ public class Relatorio {
             }
         }
         //monta relatorio
-        String relatorio = "LISTA DE PREÇOS\n\n";
-        relatorio += "PRODUTOS\t\tUND\tPREÇO\n";
-        relatorio += "-----------------------------\n";
+        System.out.println("================================");
+        System.out.println("        LISTA DE PRECOS         ");
+        System.out.println("================================");
+        System.out.printf("%-25s %-5s %s%n", "PRODUTO", "UND", "PRECO");
+        System.out.println("--------------------------------");
         for (int i = 0; i < Principal.totalProdutos; i++) {
-            relatorio += Principal.nomes[i] + "\t\t" + Principal.unidades[i] + "\t" + String.format("%.2f", Principal.precos[i]) + "\n";
+            System.out.printf("%-25s %-5s R$ %.2f%n",
+                    Principal.nomes[i],
+                    Principal.unidades[i],
+                    Principal.precos[i]);
         }
-
-        JOptionPane.showMessageDialog(null, relatorio);
-
+        System.out.println("================================");
+        JOptionPane.showMessageDialog(null, "Relatório exibido no console!");
     }
 
     public static void balanco() {
-
         if (Principal.totalProdutos == 0) {
-            JOptionPane.showMessageDialog(null, "nenhum produto cadastrado!");
+            JOptionPane.showMessageDialog(null, "Nenhum produto cadastrado!");
             return;
         }
-        String relatorio = "BALANÇO FÍSICO-FINANCEIRO\n\n";
-        relatorio
-                += "PRODUTO\t\tUND\tPREÇO\t\tQTDE\tTOTAL\n";
-        relatorio += "-----------------------------\n";
+
+        System.out.println("================================================");
+        System.out.println("       BALANÇO FÍSICO-FINANCEIRO                ");
+        System.out.println("================================================");
+        System.out.printf("%-25s %-5s %-10s %-6s %s%n", "PRODUTO", "UND", "PRECO", "QTDE", "TOTAL");
+        System.out.println("------------------------------------------------");
 
         double totalEstoque = 0;
         for (int i = 0; i < Principal.totalProdutos; i++) {
             double totalProduto = Principal.precos[i] * Principal.quantidades[i];
             totalEstoque += totalProduto;
-            relatorio += Principal.nomes[i] + "\t\t"
-                    + Principal.unidades[i] + "\t"
-                    + String.format("%.2f", Principal.precos[i]) + "\t\t"
-                    + Principal.quantidades[i] + "\t"
-                    + String.format("%.2f", totalProduto) + "\n";
+            System.out.printf("%-25s %-5s R$ %-8.2f %-6d R$ %.2f%n",
+                    Principal.nomes[i],
+                    Principal.unidades[i],
+                    Principal.precos[i],
+                    Principal.quantidades[i],
+                    totalProduto);
         }
-        relatorio += "-----------------------------\n";
-        relatorio += "TOTAL DE ITENS NO ESTOQUE: " + Principal.totalProdutos + "\n";
-        relatorio += "VALOR TOTAL DO ESTOQUE: " + String.format("%.2f", totalEstoque);
 
-        JOptionPane.showMessageDialog(null, relatorio);
+        System.out.println("------------------------------------------------");
+        System.out.println("TOTAL DE ITENS NO ESTOQUE: " + Principal.totalProdutos);
+        System.out.printf("VALOR TOTAL DO ESTOQUE: R$ %.2f%n", totalEstoque);
+        System.out.println("================================================");
+        JOptionPane.showMessageDialog(null, "Relatório exibido no console!");
+
     }
 }

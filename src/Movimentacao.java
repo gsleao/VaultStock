@@ -10,7 +10,7 @@ public class Movimentacao {
 
         do {
             opcao = Integer.parseInt(JOptionPane.showInputDialog(
-                    "XYZ COMERCIO DE PRODUTOS LTDA.\n"
+                    "VAULTSTOCK COMERCIO DE PRODUTOS LTDA.\n"
                     + "SISTEMA DE CONTROLE DE ESTOQUE\n\n"
                     + "MOVIMENTAÇÃO\n\n"
                     + "1 - ENTRADA\n"

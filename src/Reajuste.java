@@ -8,7 +8,7 @@ public class Reajuste {
 
         do {
             opcao = Integer.parseInt(JOptionPane.showInputDialog(
-                    "XYZ COMERCIO DE PRODUTOS LTDA.\n"
+                    "VAULTSTOCK COMERCIO DE PRODUTOS LTDA.\n"
                     + "SISTEMA DE CONTROLE DE ESTOQUE\n\n"
                     + "REAJUSTE DE PREÇOS\n\n"
                     + "1 - REAJUSTE GERAL\n"

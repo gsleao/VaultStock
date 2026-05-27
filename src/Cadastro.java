@@ -10,7 +10,7 @@ public class Cadastro {
 
         do {
             opcao = Integer.parseInt(JOptionPane.showInputDialog(
-                    "XYZ COMERCIO DE PRODUTOS LTDA.\n"
+                    "VAULTSTOCK COMERCIO DE PRODUTOS LTDA.\n"
                     + "SISTEMA DE CONTROLE DE ESTOQUE\n\n"
                     + "CADASTRO DE PRODUTOS\n\n"
                     + "1 - INCLUSÃO\n"
