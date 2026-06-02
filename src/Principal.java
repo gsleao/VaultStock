@@ -10,8 +10,8 @@ public class Principal {
     static String[] unidades = new String[MAX];
     static int[] quantidades = new int[MAX];
     static int totalProdutos = 0;
-
-    //Menu principal do sistema.
+    
+    //menu principal do sistema.
     public static int menuPrincipal() {
         int opcao = Integer.parseInt(JOptionPane.showInputDialog(
                 "VAULTSTOCK COMERCIO DE PRODUTOS DE PAPELARIA LTDA.\n"

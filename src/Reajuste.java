@@ -56,7 +56,7 @@ public class Reajuste {
 
         if (confirma.equalsIgnoreCase("S")) {
             for (int i = 0; i < Principal.totalProdutos; i++) {
-                Principal.precos[i] += Principal.precos[i] * (percentual / 100);
+            Principal.precos[i] = Math.round((Principal.precos[i] + Principal.precos[i] * (percentual / 100)) * 100.0) / 100.0;
             }
             JOptionPane.showMessageDialog(null, "Reajuste realizado com sucesso!");
         }
@@ -98,7 +98,7 @@ public class Reajuste {
             );
 
             if (confirma.equalsIgnoreCase("S")) {
-                Principal.precos[pos] += Principal.precos[pos] * (percentual / 100);
+            Principal.precos[pos] = Math.round((Principal.precos[pos] + Principal.precos[pos] * (percentual / 100)) * 100.0) / 100.0;
                 JOptionPane.showMessageDialog(null, "Reajuste realizado com sucesso!");
             }
         }
